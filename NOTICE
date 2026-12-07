@@ -1,0 +1,21 @@
+Whisper large-v3-turbo — ONNX int8 export with cross-attention outputs
+
+This package contains a converted form of the OpenAI Whisper "turbo" (large-v3-turbo) model weights.
+
+Original work: OpenAI Whisper — Copyright (c) 2022 OpenAI — MIT License
+  https://github.com/openai/whisper  (README: "Whisper's code and model weights are released under the MIT License")
+
+Conversion tooling: k2-fsa/sherpa-onnx — Apache License 2.0
+  https://github.com/k2-fsa/sherpa-onnx (commit eca2bc57fc7dce9e8044b3a62d0a3c88da70da78)
+  scripts/whisper/export-onnx-with-attention.py — Copyright 2025 Posit Software, PBC
+  scripts/whisper/export-onnx.py — Copyright 2023 Xiaomi Corp. (authors: Fangjun Kuang),
+    modified from https://github.com/TadaoYamaoka/whisper/blob/main/to_onnx.py
+  The scripts are not redistributed in this package; only files produced by running them.
+
+Changes made to the original weights:
+  - Converted from PyTorch to ONNX (opset 13).
+  - Decoder exports an additional output "cross_attention_weights" (alignment heads) for token timestamps.
+  - int8 dynamic quantization (onnxruntime.quantization.quantize_dynamic, QInt8).
+  No training or fine-tuning was performed.
+
+This package is provided "AS IS", without warranty of any kind (see LICENSE).
